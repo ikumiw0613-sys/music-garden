@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F2EADD">
+<meta name="description" content="土、葉、実、雨、水、風。6つの音を好きな場所に置いて、短い音のループを育てるブラウザ楽器。">
+<title>音の庭｜ブラウザ楽器</title>
+<link rel="icon" href="./leaf.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="garden" viewBox="0 0 40 40">
+    <path d="M5 32c6 0 11-4 13-10L23 5M12 28c-7 0-10-6-7-11 6 0 12 5 13 8m2-13c5-6 10-7 14-5-2 6-8 9-15 10m-2 8c4 0 10 0 15-5 3 6-6 14-15 9"/>
+  </symbol>
+  <symbol id="soil" viewBox="0 0 40 40">
+    <path d="M6 10h28v19H6zM6 16h28M6 23h28M13 28l4-5m4 0 4-7m-13 0 4-6m10 6 4-6m-3 19 5-6"/>
+  </symbol>
+  <symbol id="leaf" viewBox="0 0 40 40">
+    <path d="M8 31c9-2 18-9 23-21m-13 15C7 29 4 19 5 14c8 0 13 6 13 11zm1-1c0-9 7-16 17-17-1 9-9 18-17 17z"/>
+  </symbol>
+  <symbol id="seed" viewBox="0 0 40 40">
+    <path d="M27 7c-10 4-21 12-20 21 1 7 10 8 16 2 6-6 8-15 4-23zm-14 20 14-20m-12 17-1-7m6 0 7 1"/>
+  </symbol>
+  <symbol id="rain" viewBox="0 0 40 40">
+    <path d="M19 5c-1 7-9 14-9 21a9 9 0 0 0 18 0c0-7-8-14-9-21zm-5 20c0 3 1 5 4 6m12-15 4-5"/>
+  </symbol>
+  <symbol id="water" viewBox="0 0 40 40">
+    <path d="M4 17c4 0 4-4 8-4s4 4 8 4 4-4 8-4 4 4 8 4m-32 9c4 0 4-4 8-4s4 4 8 4 4-4 8-4 4 4 8 4"/>
+  </symbol>
+  <symbol id="wind" viewBox="0 0 40 40">
+    <path d="M4 13h19c6 0 5-8 0-8m-19 15h28c7 0 7-8 1-8m-29 15h17c6 0 6 7 0 7"/>
+  </symbol>
+</defs></svg>
+<a class="skip" href="#instrument">演奏エリアへ</a>
+<header class="top"><div class="container mast">
+  <div class="stamp"><svg class="icon" aria-hidden="true"><use href="#garden"></use></svg><span>音の庭</span></div>
+  <span class="edition"><span aria-hidden="true">◆</span> 小さなブラウザ楽器</span>
+</div></header>
+<main class="container" id="instrument">
+<section class="intro" aria-labelledby="title">
+  <div class="introCopy">
+    <p class="eyebrow">OTO NO NIWA <span aria-hidden="true">/</span> VOL. 01</p>
+    <h1 id="title">音の庭<span class="period" aria-hidden="true">。</span></h1>
+    <p class="lead">鳴らす。置く。繰り返す。<br>6つの音で、小さなループを育てよう。</p>
+    <div class="audition">
+      <button type="button" id="audition" class="main-button" aria-describedby="auditionHint" disabled>お手本を試聴</button>
+      <p class="hint" id="auditionHint" role="status" aria-atomic="true">1小節だけ。自分のループはそのまま。</p>
+    </div>
+  </div>
+  <svg class="heroArt" viewBox="0 0 310 185" role="presentation" aria-hidden="true">
+    <defs><pattern id="fieldDots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#20382e" opacity=".3"/></pattern></defs>
+    <circle cx="221" cy="91" r="70" fill="#d5db91"/>
+    <path d="M34 157h257V34H34z" fill="url(#fieldDots)"/>
+    <g fill="none" stroke="#20382e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M69 149c61 0 92-46 114-109m-26 63c-14-10-36-9-52-4 7 18 29 25 52 4zm12-23c17-22 36-27 49-24-6 17-24 28-49 24zm14-40c-4-11-6-19 1-28 10 10 8 19-1 28zM55 156h235"/>
+      <path d="M240 121c-18 0-27-13-24-25 16 1 24 9 24 25zm0 0c1-17 9-25 23-28 6 14-5 29-23 28zM240 120v36"/>
+      <path d="M107 47v18m-9-9h18m136-25v12m-6-6h12" stroke="#6e5639"/>
+    </g>
+    <circle cx="77" cy="84" r="4" fill="#aa5940"/>
+    <circle cx="270" cy="74" r="4" fill="#aa5940"/>
+  </svg>
+</section>
+
+<section class="board pads-board" aria-labelledby="padTitle">
+  <div class="sectionTitle"><div><p class="eyebrow">01 / PLAY</p><h2 id="padTitle">音のパッド</h2></div><p class="hint" id="padHint">タップ、または <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></p></div>
+  <p id="padOutput" class="sound-note">音は最初のタップで有効になります。</p>
+  <div class="pads" id="pads"></div>
+  <div class="recorder" id="recorder" data-recording="false">
+    <div class="recordActions">
+      <button type="button" id="record" class="plain-button" aria-describedby="recordHelp"><span id="recordIcon" aria-hidden="true">●</span> <span id="recordLabel">録音</span></button>
+      <button type="button" id="recordStop" class="quiet-button" hidden>再生も停止</button>
+    </div>
+    <div class="recordCopy">
+      <p id="recordState" class="recordState" role="status" aria-atomic="true"></p>
+      <p id="recordHelp" class="sound-note">パッドの音を、一番近いマスに重ねます。</p>
+      <p id="recordTick" class="sound-note" hidden></p>
+    </div>
+    <div id="recordStrip" class="record-strip" aria-hidden="true" hidden></div>
+  </div>
+</section>
+
+<section class="board sequence-board" id="sequence" data-half="0" aria-labelledby="seqTitle">
+  <div class="sectionTitle"><div><p class="eyebrow">02 / LOOP</p><h2 id="seqTitle">16歩のループ</h2></div><p class="hint">マスを押して、音を置く・外す。</p></div>
+  <div class="transport">
+    <div class="actions" aria-label="再生コントロール">
+      <button type="button" id="play" class="main-button"><span aria-hidden="true">▶</span> 再生</button>
+      <button type="button" id="stop" class="plain-button" disabled><span aria-hidden="true">■</span> 停止</button>
+    </div>
+    <div class="sliders">
+      <label for="tempo"><span>テンポ</span> <output id="tempoValue">88 BPM</output><input type="range" id="tempo" min="50" max="160" step="1" value="88"></label>
+      <label for="volume"><span>音量</span> <output id="volumeValue">62%</output><input type="range" id="volume" min="0" max="100" step="1" value="62"></label>
+    </div>
+    <button type="button" id="mute" class="plain-button" aria-pressed="false">ミュート</button>
+  </div>
+  <div class="arrangement">
+    <div class="preset-wrap">
+      <label for="preset">お手本</label>
+      <select id="preset" aria-label="お手本を選ぶ"></select>
+      <button type="button" id="load" class="plain-button">読み込む</button>
+    </div>
+    <button type="button" id="undo" class="plain-button" hidden>元に戻す</button>
+    <button type="button" id="clear" class="quiet-button">音をすべて消す</button>
+  </div>
+  <div class="phase-controls" role="group" aria-label="表示するステップ">
+    <button type="button" data-show-half="0" aria-pressed="true">前半 1–8<span class="halfPlay" aria-hidden="true" hidden> ▶</span></button>
+    <button type="button" data-show-half="1" aria-pressed="false">後半 9–16<span class="halfPlay" aria-hidden="true" hidden> ▶</span></button>
+  </div>
+  <div id="grid" aria-label="16ステップのループ配置"></div>
+  <div class="sequencer-footer">
+    <span id="position" aria-label="現在の再生位置">停止中</span>
+    <label class="level">出力 <meter id="signal" min="0" max="1" value="0" aria-label="音の出力レベル"></meter></label>
+    <span class="hint">● 音あり <span aria-hidden="true">/</span> − 音なし</span>
+  </div>
+  <p id="status" class="status" role="status" aria-atomic="true">マスで音を置き、「再生」で自分のループを聴けます。</p>
+  <div class="export-tools" role="group" aria-label="ループの書き出し">
+    <button type="button" id="exportWav" class="quiet-button" aria-describedby="exportHint" disabled>WAVを書き出す</button>
+    <a id="saveWav" class="plain-button export-download" download hidden>WAVを保存</a>
+    <p id="exportHint" class="sound-note">1小節の音声ファイル。書き出しの音量は一定です。</p>
+    <p id="exportStatus" role="status" aria-atomic="true"></p>
+  </div>
+  <noscript><p>音の庭を使うには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+</section>
+<footer class="footer"><span>OTO NO NIWA / 音 × 楽器 × 音が鳴る</span><span>入力はこのブラウザに保存 / 外部音源なし</span></footer>
+</main>
+</body>
+</html>
